@@ -25,11 +25,16 @@ listens for these and also sends an `M-SEARCH` for `urn:bambulab-com:device:3dpr
 
 ## Build the APK
 
+**Just want the app?** Download the `.apk` from the
+[latest release](https://github.com/kedidie/bambu-lan-status/releases/latest) and install it.
+
 **Option A: GitHub (no tools needed)**
 1. Fork this repository (or create your own and push the contents of this folder).
 2. Open the **Actions** tab. The "Build APK" workflow runs on every push (or run it by hand).
 3. When it's green, download the `BambuLanStatus-apk` artifact, unzip it, and install
    `app-debug.apk` on the phone (allow "install unknown apps" for your browser / file manager).
+4. To publish a release, push a version tag (`git tag v0.2 && git push origin v0.2`): the
+   workflow then creates a GitHub Release with the APK attached.
 
 **Option B: Android Studio**
 Open this folder in Android Studio, let it sync, then *Build → Build APK(s)*.

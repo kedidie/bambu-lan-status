@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write # needed to create a GitHub Release on version tags
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,3 +25,16 @@ jobs:
         with:
           name: BambuLanStatus-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      # Pushing a tag like v0.1 publishes a Release with the APK attached.
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk "bambu-lan-status-${TAG}.apk"
+          gh release create "$TAG" "bambu-lan-status-${TAG}.apk" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Bambu LAN Status ${TAG}" \
+            --notes-file .github/release-notes.md
